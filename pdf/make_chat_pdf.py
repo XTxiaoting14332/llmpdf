@@ -62,6 +62,17 @@ def make_text_field(page_ref, field_name, rectangle, value="", flags=0):
     return d
 
 
+def make_inline_display_field(page_ref, field_name, rectangle, value=""):
+    # Borderless read-only text widget used as live inline text next to static
+    # page labels. The border/background are intentionally omitted so it does
+    # not look like an input box.
+    d = make_text_field(page_ref, field_name, rectangle, value, 1)
+    d.pop(name("/MK"), None)
+    d.pop(name("/BS"), None)
+    d[name("/DA")] = text("/F1 9 Tf 0 g")
+    return d
+
+
 def make_button(page_ref, field_name, rectangle, caption, script):
     d = DictionaryObject()
     d[name("/Type")] = name("/Annot")
@@ -142,6 +153,8 @@ ET
 
     # Read-only multiline transcript.
     output = make_text_field(page_ref, "output", [40, 180, 572, 700], "", 4096 | 1)
+    # Inline decode-speed readout next to the static Output label.
+    speed = make_inline_display_field(page_ref, "speed", [72, 704, 240, 724], "| -- tok/s")
     # Multiline user input.
     input_field = make_text_field(page_ref, "input", [40, 112, 572, 158], "", 4096)
     input_aa = DictionaryObject()
@@ -153,7 +166,7 @@ ET
     send.pop(name("/A"), None)
     reset = make_button(page_ref, "reset", [165, 34, 275, 66], "Clear", "pdfResetChat();")
 
-    for obj in [output, input_field, status, send, reset]:
+    for obj in [output, speed, input_field, status, send, reset]:
         ref = writer._add_object(obj)
         annotations.append(ref)
         fields.append(ref)

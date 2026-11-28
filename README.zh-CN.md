@@ -18,7 +18,7 @@ tinygpt27_final.tgq     27.77 MiB
 - 一个纯 JavaScript Transformer 推理 runtime；
 - 一个嵌入 byte-level BPE tokenizer 的紧凑 TGQ8 模型格式；
 - 一种把二进制模型编码进 PDF `/JS` stream 的 UTF-16BE payload 技术；
-- 一个绕过 PDFium 焦点/事件限制的 AcroForm 聊天界面；
+- 一个带实时 decode 速度显示、并绕过 PDFium 焦点/事件限制的 AcroForm 聊天界面；
 - 用于复现模型训练和评测的脚本。
 
 它不是通用 ChatGPT 替代品。它更像一个窄域玩具模型，以及一个展示“PDF JavaScript 到底能做什么”的工程项目。

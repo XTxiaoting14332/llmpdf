@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo="${GITHUB_REPO:-XTxiaoting14332/llmpdf}"
-tag="${RELEASE_TAG:-v0.1.0}"
+tag="${RELEASE_TAG:-v0.1.1}"
 base="https://github.com/${repo}/releases/download/${tag}"
 
 cd "$(dirname "$0")/.."

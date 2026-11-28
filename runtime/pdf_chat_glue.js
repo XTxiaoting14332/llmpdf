@@ -21,7 +21,10 @@ function pdfLlmInit() {
     chat: null,
     timer: null,
     inputText: "",
-    outputSoFar: ""
+    outputSoFar: "",
+    decodeStartMs: 0,
+    lastSpeedMs: 0,
+    lastGenerated: 0
   };
   return pdfLlmState;
 }
@@ -29,6 +32,44 @@ function pdfLlmInit() {
 function pdfSetStatus(text) {
   var f = PDF_DOC.getField("status");
   if (f) f.value = text;
+}
+
+function pdfNowMs() {
+  return new Date().getTime();
+}
+
+function pdfSetSpeed(text) {
+  var f = PDF_DOC.getField("speed");
+  if (f) f.value = text;
+}
+
+function pdfResetSpeed(st) {
+  if (st) {
+    st.decodeStartMs = 0;
+    st.lastSpeedMs = 0;
+    st.lastGenerated = 0;
+  }
+  pdfSetSpeed("| -- tok/s");
+}
+
+function pdfMarkDecodeStart(st) {
+  if (!st || st.decodeStartMs) return;
+  st.decodeStartMs = pdfNowMs();
+  st.lastSpeedMs = st.decodeStartMs;
+}
+
+function pdfUpdateSpeed(st, generated, force) {
+  if (!st || !generated) return;
+  pdfMarkDecodeStart(st);
+  var now = pdfNowMs();
+  if (!force && st.lastSpeedMs && now - st.lastSpeedMs < 500) return;
+  var elapsed = now - st.decodeStartMs;
+  if (elapsed > 0) {
+    var speed = generated * 1000 / elapsed;
+    pdfSetSpeed("| " + speed.toFixed(1) + " tok/s");
+  }
+  st.lastSpeedMs = now;
+  st.lastGenerated = generated;
 }
 
 function pdfAppendOutput(text) {
@@ -41,8 +82,13 @@ function pdfChatTick() {
   if (!st || !st.chat) return;
   var ev = st.chat.step();
   if (ev.phase === "prefill") {
+    if (ev.position === ev.total) pdfMarkDecodeStart(st);
     pdfSetStatus("理解中 " + ev.position + "/" + ev.total);
     return;
+  }
+  if (ev.phase === "decode") {
+    st.lastGenerated = ev.generated;
+    pdfUpdateSpeed(st, ev.generated, false);
   }
   if (ev.text) {
     pdfAppendOutput(ev.text);
@@ -52,6 +98,7 @@ function pdfChatTick() {
       app.clearInterval(st.timer);
       st.timer = null;
     }
+    pdfUpdateSpeed(st, st.lastGenerated, true);
     pdfAppendOutput("\n");
     pdfSetStatus("完成");
   } else {
@@ -106,8 +153,9 @@ function pdfStartChatDeferred() {
       topP: 0.9,
       repetitionPenalty: 1.05,
       repetitionWindow: 48,
-        seed: 1234
+      seed: 1234
     });
+    pdfResetSpeed(st);
     st.chat.ask(text);
     pdfSetStatus("理解中");
     // One forward pass per tick keeps the viewer UI responsive. In PDFium's
@@ -127,6 +175,7 @@ function pdfResetChat() {
   if (st.chat) st.chat.reset();
   var outputField = PDF_DOC.getField("output");
   if (outputField) outputField.value = "";
+  pdfResetSpeed(st);
   pdfSetStatus("已清空");
 }
 

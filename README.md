@@ -18,7 +18,7 @@ tinygpt27_final.tgq     27.77 MiB
 - a pure-JavaScript transformer inference runtime;
 - a compact TGQ8 model format with an embedded byte-level BPE tokenizer;
 - a UTF-16BE JavaScript payload embedding technique for PDF `/JS` streams;
-- a PDF AcroForm chat UI that works around several PDFium focus/event limitations;
+- a PDF AcroForm chat UI with live decode-speed readout that works around several PDFium focus/event limitations;
 - training and evaluation scripts for reproducing the model.
 
 This is **not** a general-purpose ChatGPT replacement. It is a narrow-domain toy model and an engineering demonstration of how far PDF JavaScript can be pushed.

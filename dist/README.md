@@ -15,8 +15,8 @@ Download and verify them with:
 ./scripts/download_artifacts.sh
 ```
 
-The script downloads release tag `v0.1.0` by default. Override it with `RELEASE_TAG` when testing a different release:
+The script downloads release tag `v0.1.1` by default. Override it with `RELEASE_TAG` when testing a different release:
 
 ```bash
-RELEASE_TAG=v0.1.0 ./scripts/download_artifacts.sh
+RELEASE_TAG=v0.1.1 ./scripts/download_artifacts.sh
 ```

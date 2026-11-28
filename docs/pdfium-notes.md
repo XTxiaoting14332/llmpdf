@@ -44,6 +44,10 @@ The demo uses this workaround:
 
 This is viewer-specific and should be treated as a PDFium compatibility hack, not portable PDF behavior.
 
+## Decode-speed readout
+
+The `speed` widget is a borderless read-only text field placed next to the static `Output` label. The PDF glue measures wall-clock decode throughput from the end of prefill and updates the field at most about twice per second. The value is cumulative decode tokens per second rather than an instantaneous single-token measurement, so it stabilizes as generation proceeds.
+
 ## Initialization UX
 
 The document-level script can take tens of seconds to parse because it contains the complete model. The initial status field says `Initializing model...`; the script replaces it with `JS ready` after parsing.
