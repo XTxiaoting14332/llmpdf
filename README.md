@@ -79,6 +79,10 @@ python3 pdf/build_pdf_bundle.py dist/tgq_payload_utf16_27m.js dist/tinygpt27_pdf
 python3 pdf/make_chat_pdf.py dist/tinygpt27_pdf_stream.bin dist/llmpdf_rebuilt.pdf
 ```
 
+## Deploy the demo page
+
+The repository root includes a static `index.html` and `vercel.json`. To deploy the same style of landing page as linux.doompdf.dev, import this repository into Vercel as a static/Other project with no build command. The landing page will be served at `/`, and the PDF will be available at `/llmpdf.pdf` through a rewrite to `dist/llmpdf.pdf`.
+
 ## Verified compatibility
 
 | Viewer | Status |

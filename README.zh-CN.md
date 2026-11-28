@@ -79,6 +79,10 @@ python3 pdf/build_pdf_bundle.py dist/tgq_payload_utf16_27m.js dist/tinygpt27_pdf
 python3 pdf/make_chat_pdf.py dist/tinygpt27_pdf_stream.bin dist/llmpdf_rebuilt.pdf
 ```
 
+## 部署 demo 页面
+
+仓库根目录已经包含静态 `index.html` 和 `vercel.json`。如果要部署类似 linux.doompdf.dev 的入口页，把这个仓库导入 Vercel，项目类型选择静态/Other，不需要 build command。入口页会显示在 `/`，PDF 会通过 rewrite 暴露在 `/llmpdf.pdf`，实际文件来自 `dist/llmpdf.pdf`。
+
 ## 兼容性
 
 | 查看器 | 状态 |
