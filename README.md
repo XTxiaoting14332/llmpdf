@@ -1,0 +1,159 @@
+# llmpdf
+
+[中文 README](README.zh-CN.md)
+
+A proof-of-concept that embeds a small Chinese chat model directly into a PDF file and runs it with the PDF viewer's JavaScript engine.
+
+The current demo uses a **27.26M-parameter** decoder-only transformer, quantized to a custom Q8 format. The model, tokenizer, inference runtime, and chat UI are all contained in one PDF:
+
+```text
+dist/chat_v6.pdf          27.86 MiB
+dist/tinygpt27_final.tgq  27.77 MiB
+```
+
+![PDFium smoke test](docs/images/chat_v6_pdfium_smoke.png)
+
+## What this is
+
+- a pure-JavaScript transformer inference runtime;
+- a compact TGQ8 model format with an embedded byte-level BPE tokenizer;
+- a UTF-16BE JavaScript payload embedding technique for PDF `/JS` streams;
+- a PDF AcroForm chat UI that works around several PDFium focus/event limitations;
+- training and evaluation scripts for reproducing the model.
+
+This is **not** a general-purpose ChatGPT replacement. It is a narrow-domain toy model and an engineering demonstration of how far PDF JavaScript can be pushed.
+
+## Quick start
+
+### Open the PDF demo
+
+Open this file in Chromium or Edge's built-in PDF viewer:
+
+```text
+dist/chat_v6.pdf
+```
+
+Notes:
+
+- The PDF contains about 34 MiB of UTF-16BE JavaScript source. PDFium may take tens of seconds to parse it before `JS ready` appears.
+- The first generation is slower because the payload is decoded and the model is initialized.
+- Generation is intentionally incremental so the viewer remains mostly responsive.
+
+### Run the model in Node.js
+
+No npm dependencies are required:
+
+```bash
+node eval/test_tinygpt.js dist/tinygpt27_final.tgq '黑洞是什么' 80 0
+```
+
+Batch evaluation:
+
+```bash
+node eval/eval_tgq.js dist/tinygpt27_final.tgq /tmp/eval.json
+```
+
+### Rebuild the PDF
+
+Install Python dependencies, preferably in a virtual environment:
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Training and data preparation additionally require `requirements-training.txt`; those dependencies are not needed just to rebuild the PDF.
+
+Then rebuild:
+
+```bash
+make build-pdf
+```
+
+Equivalent manual commands:
+
+```bash
+python3 pdf/make_payload_js.py dist/tinygpt27_final.tgq dist/tgq_payload_utf16_27m.js --mode utf16be
+python3 pdf/build_pdf_bundle.py dist/tgq_payload_utf16_27m.js dist/tinygpt27_pdf_stream.bin
+python3 pdf/make_chat_pdf.py dist/tinygpt27_pdf_stream.bin dist/chat_v6_rebuilt.pdf
+```
+
+## Verified compatibility
+
+| Viewer | Status |
+|---|---|
+| Chromium PDF viewer / PDFium | Verified on Linux |
+| Microsoft Edge PDF viewer | Expected to work; not fully verified |
+| Firefox pdf.js | Not verified; likely unsupported |
+| Adobe Acrobat | Not verified |
+| Mobile PDF viewers | Generally unsupported |
+
+The demo relies on PDF JavaScript behavior that is highly viewer-specific. Treat Chromium PDFium as the reference target.
+
+## Model quality
+
+The 27M model is substantially better than the earlier 15M experiment on narrow Chinese QA. In the included evaluation it correctly answers prompts such as:
+
+- `为什么会下雨`
+- `黑洞是什么` / `什么是黑洞` / `黑洞是怎么形成的`
+- `地球为什么会有四季`
+- `什么是通货膨胀`
+- `什么是USDT`
+- `什么是光合作用`
+- `用 Python 怎么反转一个列表`
+- `9乘以7等于多少`
+- simple logic, translation, leave-message, and health-advice prompts
+
+See `eval/eval_runtime_27m.json`.
+
+Known limitations:
+
+- open-domain factual hallucination remains likely;
+- long answers may degrade or truncate;
+- math, complex code, and multi-step reasoning are unreliable;
+- greetings may append irrelevant boilerplate;
+- generation is slow under PDFium's jitless JavaScript execution.
+
+## Repository layout
+
+```text
+runtime/       handwritten pure-JS TGQ8 runtime and PDF glue
+pdf/           payload encoder, JS-stream bundler, PDF form builder
+export/        PyTorch checkpoint to TGQ8 exporter
+training/      model, tokenizer, data preparation, training, evaluation scripts
+eval/          Node.js smoke tests, benchmark, batch evaluation
+tokenizer/     byte-level BPE tokenizer used by the released model
+docs/          PDFium notes, TGQ8 format, training notes
+dist/          release-staging copy of the demo PDF and TGQ model
+```
+
+## Training
+
+The model was trained from scratch on a mixture of Chinese instruction/conversation data and Wikipedia-derived knowledge QA, then fine-tuned with curated core QA and replay data. See [docs/training.md](docs/training.md) for details and licensing caveats.
+
+The released TGQ uses:
+
+```text
+vocab      6374
+d_model    480
+layers     10
+heads      8 query heads / 2 KV heads
+hidden     1280
+seq len    256
+parameters 27.26M
+```
+
+## License and acceptable use
+
+- **Source code:** MIT license; see [LICENSE](LICENSE).
+- **Model weights and generated PDF:** research/demo artifacts with significant upstream data restrictions. Do **not** treat them as permissively licensed or commercially usable without a legal review. See [NOTICE.md](NOTICE.md) and [MODEL_CARD.md](MODEL_CARD.md).
+
+In particular, parts of the training mixture derive from datasets that are non-commercial, research-only, GPL-licensed, unclearly licensed, or CC BY-SA. The conservative interpretation is that the released model and PDF are for **non-commercial research and demonstration only**.
+
+## SHA256
+
+```text
+f42a3a1415479aaa1238f84bf19c9392564db3e09a912a6c95c158dfe5c8dacd  dist/chat_v6.pdf
+798f58e1d1afde0117a5e6fe08abc1f12270a90344d8c59073b2d312d45d337a  dist/tinygpt27_final.tgq
+```

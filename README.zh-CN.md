@@ -1,0 +1,159 @@
+# llmpdf
+
+[English README](README.md)
+
+这是一个概念验证项目：把一个中文小型对话模型直接嵌入 PDF 文件，并利用 PDF 查看器自带的 JavaScript 引擎运行推理。
+
+当前demo使用一个 **2726 万参数**的 decoder-only Transformer，量化到自定义 Q8 格式。模型、tokenizer、推理 runtime 和聊天 UI 全部包含在同一个 PDF 中：
+
+```text
+dist/chat_v6.pdf          27.86 MiB
+dist/tinygpt27_final.tgq  27.77 MiB
+```
+
+![PDFium smoke test](docs/images/chat_v6_pdfium_smoke.png)
+
+## 这个项目是什么
+
+- 一个纯 JavaScript Transformer 推理 runtime；
+- 一个嵌入 byte-level BPE tokenizer 的紧凑 TGQ8 模型格式；
+- 一种把二进制模型编码进 PDF `/JS` stream 的 UTF-16BE payload 技术；
+- 一个绕过 PDFium 焦点/事件限制的 AcroForm 聊天界面；
+- 用于复现模型训练和评测的脚本。
+
+它不是通用 ChatGPT 替代品。它更像一个窄域玩具模型，以及一个展示“PDF JavaScript 到底能做什么”的工程项目。
+
+## 快速开始
+
+### 打开 PDF demo
+
+用 Chromium 或 Edge 的内置 PDF 查看器打开：
+
+```text
+dist/chat_v6.pdf
+```
+
+注意：
+
+- PDF 内包含约 34 MiB 的 UTF-16BE JavaScript 源码。PDFium 可能需要几十秒解析，之后状态栏才会显示 `JS ready`。
+- 第一次生成更慢，因为还需要解码 payload 并初始化模型。
+- 生成过程按 token 分片执行，以尽量避免查看器完全卡死。
+
+### 在 Node.js 中运行模型
+
+不需要 npm 依赖：
+
+```bash
+node eval/test_tinygpt.js dist/tinygpt27_final.tgq '黑洞是什么' 80 0
+```
+
+批量评测：
+
+```bash
+node eval/eval_tgq.js dist/tinygpt27_final.tgq /tmp/eval.json
+```
+
+### 重新构建 PDF
+
+建议先创建 Python 虚拟环境：
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+```
+
+训练/数据处理还需要额外安装 `requirements-training.txt`；仅重建 PDF 不需要这些依赖。
+
+然后执行：
+
+```bash
+make build-pdf
+```
+
+等价的手动命令：
+
+```bash
+python3 pdf/make_payload_js.py dist/tinygpt27_final.tgq dist/tgq_payload_utf16_27m.js --mode utf16be
+python3 pdf/build_pdf_bundle.py dist/tgq_payload_utf16_27m.js dist/tinygpt27_pdf_stream.bin
+python3 pdf/make_chat_pdf.py dist/tinygpt27_pdf_stream.bin dist/chat_v6_rebuilt.pdf
+```
+
+## 兼容性
+
+| 查看器 | 状态 |
+|---|---|
+| Chromium PDF viewer / PDFium | 已在 Linux 上验证 |
+| Microsoft Edge PDF viewer | 理论上可行，未完整验证 |
+| Firefox pdf.js | 未验证，大概率不支持 |
+| Adobe Acrobat | 未验证 |
+| 手机 PDF 查看器 | 通常不支持 |
+
+这个项目依赖非常具体的 PDF JavaScript 行为，建议把 Chromium PDFium 当作参考实现。
+
+## 模型效果
+
+27M 版本在窄域中文问答上明显强于之前的 15M 实验版本。附带的评测中，以下问题可以正确回答：
+
+- `为什么会下雨`
+- `黑洞是什么` / `什么是黑洞` / `黑洞是怎么形成的`
+- `地球为什么会有四季`
+- `什么是通货膨胀`
+- `什么是USDT`
+- `什么是光合作用`
+- `用 Python 怎么反转一个列表`
+- `9乘以7等于多少`
+- 简单逻辑、翻译、请假消息、健康建议等问题
+
+完整输出见 `eval/eval_runtime_27m.json`。
+
+已知限制：
+
+- 开放域事实仍可能幻觉；
+- 长回答可能退化或截断；
+- 数学、复杂代码、多步推理不可靠；
+- 打招呼后有时会接一句不相关的话；
+- PDFium 的 jitless JavaScript 环境下生成速度较慢。
+
+## 目录结构
+
+```text
+runtime/       手写纯 JS TGQ8 runtime 和 PDF 交互 glue
+pdf/           payload 编码、JS stream 拼接、PDF 表单构建
+export/        PyTorch checkpoint 到 TGQ8 的导出器
+training/      模型、tokenizer、数据准备、训练、评测脚本
+eval/          Node.js smoke test、benchmark、批量评测
+tokenizer/     发布模型使用的 byte-level BPE tokenizer
+docs/          PDFium 笔记、TGQ8 格式、训练说明
+dist/          准备发布的 demo PDF 和 TGQ 模型
+```
+
+## 训练
+
+模型从零训练，使用中文指令/对话数据和维基百科派生的知识问答数据，之后再用人工整理的核心问答与回放数据做知识精调。详见 [docs/training.md](docs/training.md)。
+
+发布版 TGQ 配置：
+
+```text
+vocab      6374
+d_model    480
+layers     10
+heads      8 个 query head / 2 个 KV head
+hidden     1280
+seq len    256
+参数量     27.26M
+```
+
+## 许可证和使用限制
+
+- **源代码：** MIT license，见 [LICENSE](LICENSE)。
+- **模型权重和生成的 PDF：** 带有明显上游数据限制的研究/演示 artifact。不要在未做法律审查前把它们当作可自由商用或宽松授权的内容。见 [NOTICE.md](NOTICE.md) 和 [MODEL_CARD.md](MODEL_CARD.md)。
+
+训练数据中包含非商业、仅限研究、GPL、许可证不明或 CC BY-SA 的来源。保守解释是：当前发布的模型和 PDF **仅用于非商业研究和演示**。
+
+## SHA256
+
+```text
+f42a3a1415479aaa1238f84bf19c9392564db3e09a912a6c95c158dfe5c8dacd  dist/chat_v6.pdf
+798f58e1d1afde0117a5e6fe08abc1f12270a90344d8c59073b2d312d45d337a  dist/tinygpt27_final.tgq
+```

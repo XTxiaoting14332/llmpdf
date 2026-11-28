@@ -1,0 +1,6 @@
+# Additional dependencies for tokenizer/model training and data preparation.
+numpy>=1.26
+torch>=2.4
+tokenizers>=0.19
+pandas>=2.0
+pyarrow>=14.0
