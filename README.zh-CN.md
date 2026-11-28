@@ -4,11 +4,11 @@
 
 这是一个概念验证项目：把一个中文小型对话模型直接嵌入 PDF 文件，并利用 PDF 查看器自带的 JavaScript 引擎运行推理。
 
-当前demo使用一个 **2726 万参数**的 decoder-only Transformer，量化到自定义 Q8 格式。模型、tokenizer、推理 runtime 和聊天 UI 全部包含在同一个 PDF 中：
+当前 demo 使用一个 **2726 万参数**的 decoder-only Transformer，量化到自定义 Q8 格式。模型、tokenizer、推理 runtime 和聊天 UI 全部包含在同一个 PDF 中。大型二进制文件不放进 Git 历史，而是作为 GitHub Release 附件发布：
 
 ```text
-dist/llmpdf.pdf          27.86 MiB
-dist/tinygpt27_final.tgq  27.77 MiB
+llmpdf.pdf              27.86 MiB
+tinygpt27_final.tgq     27.77 MiB
 ```
 
 ![PDFium smoke test](docs/images/llmpdf_pdfium_smoke.png)
@@ -27,11 +27,19 @@ dist/tinygpt27_final.tgq  27.77 MiB
 
 ### 打开 PDF demo
 
-用 Chromium 或 Edge 的内置 PDF 查看器打开：
+先下载 Release 附件：
+
+```bash
+./scripts/download_artifacts.sh
+```
+
+然后用 Chromium 或 Edge 的内置 PDF 查看器打开：
 
 ```text
 dist/llmpdf.pdf
 ```
+
+也可以直接从 [GitHub Releases](https://github.com/XTxiaoting14332/llmpdf/releases) 下载 `llmpdf.pdf`。
 
 注意：
 
@@ -54,6 +62,8 @@ node eval/eval_tgq.js dist/tinygpt27_final.tgq /tmp/eval.json
 ```
 
 ### 重新构建 PDF
+
+如果还没有下载 TGQ artifact，先运行 `./scripts/download_artifacts.sh`。
 
 建议先创建 Python 虚拟环境：
 
@@ -81,7 +91,7 @@ python3 pdf/make_chat_pdf.py dist/tinygpt27_pdf_stream.bin dist/llmpdf_rebuilt.p
 
 ## 部署 demo 页面
 
-仓库根目录已经包含静态 `index.html` 和 `vercel.json`。如果要部署类似 linux.doompdf.dev 的入口页，把这个仓库导入 Vercel，项目类型选择静态/Other，不需要 build command。入口页会显示在 `/`，PDF 会通过 rewrite 暴露在 `/llmpdf.pdf`，实际文件来自 `dist/llmpdf.pdf`。
+仓库根目录已经包含静态 `index.html` 和 `vercel.json`。如果要部署类似 linux.doompdf.dev 的入口页，把这个仓库导入 Vercel，项目类型选择静态/Other。部署时 `scripts/build_vercel.sh` 会从 GitHub Release 下载 PDF，并把静态输出写入 `public/`。入口页会显示在 `/`，PDF 会通过 rewrite 暴露在 `/llmpdf.pdf`，实际文件来自输出目录里的 `dist/llmpdf.pdf`。
 
 ## 兼容性
 

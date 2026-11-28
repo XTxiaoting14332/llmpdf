@@ -6,7 +6,9 @@ node_modules/
 *.tmp
 *.log
 
-# Generated rebuild intermediates. The release-staging PDF/TGQ in dist/ are intentionally not ignored.
+# Downloaded release artifacts and generated rebuild intermediates.
+dist/llmpdf.pdf
+dist/tinygpt27_final.tgq
 dist/tgq_payload_utf16_27m.js
 dist/tinygpt27_pdf_stream.bin
 dist/llmpdf_rebuilt.pdf
@@ -18,3 +20,6 @@ dist/llmpdf_rebuilt.pdf
 /train_final/
 /train_v*/
 *.pt
+
+# Vercel static build output
+/public/

@@ -4,7 +4,10 @@ PAYLOAD ?= dist/tgq_payload_utf16_27m.js
 STREAM ?= dist/tinygpt27_pdf_stream.bin
 OUT ?= dist/llmpdf_rebuilt.pdf
 
-.PHONY: test eval bench build-pdf clean-generated
+.PHONY: download-artifacts test eval bench build-pdf clean-generated
+
+download-artifacts:
+	./scripts/download_artifacts.sh
 
 test:
 	node eval/test_tinygpt.js $(TGQ) '黑洞是什么' 80 0

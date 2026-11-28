@@ -4,11 +4,11 @@
 
 A proof-of-concept that embeds a small Chinese chat model directly into a PDF file and runs it with the PDF viewer's JavaScript engine.
 
-The current demo uses a **27.26M-parameter** decoder-only transformer, quantized to a custom Q8 format. The model, tokenizer, inference runtime, and chat UI are all contained in one PDF:
+The current demo uses a **27.26M-parameter** decoder-only transformer, quantized to a custom Q8 format. The model, tokenizer, inference runtime, and chat UI are all contained in one PDF. Large artifacts are distributed as GitHub Release assets rather than tracked in Git history:
 
 ```text
-dist/llmpdf.pdf          27.86 MiB
-dist/tinygpt27_final.tgq  27.77 MiB
+llmpdf.pdf              27.86 MiB
+tinygpt27_final.tgq     27.77 MiB
 ```
 
 ![PDFium smoke test](docs/images/llmpdf_pdfium_smoke.png)
@@ -27,11 +27,19 @@ This is **not** a general-purpose ChatGPT replacement. It is a narrow-domain toy
 
 ### Open the PDF demo
 
-Open this file in Chromium or Edge's built-in PDF viewer:
+Download the release assets first:
+
+```bash
+./scripts/download_artifacts.sh
+```
+
+Then open this file in Chromium or Edge's built-in PDF viewer:
 
 ```text
 dist/llmpdf.pdf
 ```
+
+You can also download `llmpdf.pdf` directly from [GitHub Releases](https://github.com/XTxiaoting14332/llmpdf/releases).
 
 Notes:
 
@@ -54,6 +62,8 @@ node eval/eval_tgq.js dist/tinygpt27_final.tgq /tmp/eval.json
 ```
 
 ### Rebuild the PDF
+
+If you have not downloaded the TGQ artifact yet, run `./scripts/download_artifacts.sh` first.
 
 Install Python dependencies, preferably in a virtual environment:
 
@@ -81,7 +91,7 @@ python3 pdf/make_chat_pdf.py dist/tinygpt27_pdf_stream.bin dist/llmpdf_rebuilt.p
 
 ## Deploy the demo page
 
-The repository root includes a static `index.html` and `vercel.json`. To deploy the same style of landing page as linux.doompdf.dev, import this repository into Vercel as a static/Other project with no build command. The landing page will be served at `/`, and the PDF will be available at `/llmpdf.pdf` through a rewrite to `dist/llmpdf.pdf`.
+The repository root includes a static `index.html` and `vercel.json`. To deploy the same style of landing page as linux.doompdf.dev, import this repository into Vercel as a static/Other project. During deployment, `scripts/build_vercel.sh` downloads the release PDF and writes the static output to `public/`. The landing page is served at `/`, and the PDF is available at `/llmpdf.pdf` through a rewrite to `dist/llmpdf.pdf`.
 
 ## Verified compatibility
 
