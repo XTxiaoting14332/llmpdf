@@ -20,19 +20,22 @@ The exact training mixture was constructed programmatically and is documented in
    - BELLE datasets have been distributed under varying terms depending on subset, including GPL-3.0 labels on some Hugging Face artifacts and research-only/non-commercial use requirements in project documentation.
    - Because BELLE-derived examples are present in the training mixture, the conservative interpretation is that the released model is restricted to non-commercial research/demo use.
 
-3. **Alpaca-style instruction data**
-   - Stanford Alpaca data is CC BY-NC 4.0, and models trained on it are intended for research/non-commercial use.
-   - The Chinese Alpaca/GPT-4-style data used here may have additional or unclear provenance. Treat it as non-commercial unless a clean license audit proves otherwise.
+3. **`shibing624/alpaca-zh` / GPT-4 Alpaca Chinese data**
+   - The Hugging Face repack is labeled CC BY 4.0, but the data is model-generated and Alpaca-derived. Its upstream provenance and the interaction with model-provider terms are not clean enough for an unrestricted license claim.
+   - Treat this portion as non-commercial unless a legal review concludes otherwise.
 
-4. **ShareGPT-style Chinese conversation replay**
-   - ShareGPT-derived datasets often have unclear or restrictive provenance and may contain model-generated content subject to upstream terms.
+4. **`shibing624/sharegpt_gpt4` / ShareGPT-style Chinese conversation replay**
+   - The Hugging Face repack is labeled CC BY 4.0, but it is ShareGPT/model-generated data with uncertain upstream provenance and possible upstream terms.
    - The subset used here was a small replay portion, but it still prevents a clean permissive licensing claim.
 
-5. **Chinese Wikipedia-derived text**
-   - Wikipedia text is available under Creative Commons Attribution-ShareAlike and GFDL terms.
+5. **`yuhuanstudio/wikipedia-zh` Chinese Wikipedia-derived text**
+   - The packaged dataset is labeled CC BY-SA 4.0; Wikipedia content may also involve GFDL obligations depending on source and jurisdiction.
    - Whether a trained model is legally a derivative work of its training data is unsettled in many jurisdictions, but CC BY-SA creates additional share-alike/attribution risk.
 
-6. **`training/curated_zh_qa.jsonl`**
+6. **`hotsteel09/small_llm_O1` original dialogue corpus**
+   - `data/train_v5.jsonl` was used as the original small dialogue/style anchor. The upstream repository metadata declares MIT.
+
+7. **`training/curated_zh_qa.jsonl`**
    - Written specifically for this project and may be used under the repository's code license.
 
 ## Conservative licensing position

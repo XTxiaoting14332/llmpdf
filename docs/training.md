@@ -28,6 +28,36 @@ The tokenizer was trained as a byte-level BPE tokenizer with all byte values cov
 PAD=0 BOS=1 EOS=2 UNK=3 USER=4 ASSISTANT=5
 ```
 
+## External raw data
+
+The released run used the following files. They are not vendored because several are large or have restrictive/unclear licensing:
+
+| Local argument | Upstream file | Expected format |
+|---|---|---|
+| `--firefly` | `YeungNLP/firefly-train-1.1M` / `firefly-train-1.1M.jsonl` | JSONL with `kind`, `input`, `target` |
+| `--original` | `hotsteel09/small_llm_O1` / `data/train_v5.jsonl` | JSONL with `messages` |
+| `--alpaca` | `shibing624/alpaca-zh` / `alpaca_gpt4_data_zh.json` | JSON array with `instruction`, `input`, `output` |
+| `--sharegpt` | `shibing624/sharegpt_gpt4` / `sharegpt_zh_38K_format.jsonl` | JSONL with ShareGPT-style `conversations` |
+| `--wiki` | `yuhuanstudio/wikipedia-zh` / `train-00000-of-00007.parquet` | parquet columns `id`, `title`, `url`, `text` |
+
+Example download commands:
+
+```bash
+mkdir -p data_raw
+curl -L -o data_raw/firefly-train-1.1M.jsonl \
+  https://huggingface.co/datasets/YeungNLP/firefly-train-1.1M/resolve/main/firefly-train-1.1M.jsonl
+curl -L -o data_raw/train_v5.jsonl \
+  https://huggingface.co/hotsteel09/small_llm_O1/resolve/main/data/train_v5.jsonl
+curl -L -o data_raw/alpaca.json \
+  https://huggingface.co/datasets/shibing624/alpaca-zh/resolve/main/alpaca_gpt4_data_zh.json
+curl -L -o data_raw/sharegpt_zh.jsonl \
+  https://huggingface.co/datasets/shibing624/sharegpt_gpt4/resolve/main/sharegpt_zh_38K_format.jsonl
+curl -L -o data_raw/wiki0.parquet \
+  https://huggingface.co/datasets/yuhuanstudio/wikipedia-zh/resolve/main/train-00000-of-00007.parquet
+```
+
+The Wikipedia dataset is updated over time. The released experiment used the then-current first shard: 86,499 rows and about 261 MiB. Later revisions can change the exact mixture.
+
 ## Data pipeline
 
 The base mixture was built by `training/prepare_data.py`:
@@ -60,6 +90,43 @@ Firefly examples     19,572
 ```
 
 The curated examples are repeated intentionally. They counteract noisy instruction data and cover high-frequency question paraphrases such as `什么是黑洞` versus `黑洞是什么`.
+
+## Data preparation commands
+
+Train the tokenizer:
+
+```bash
+python3 training/train_tokenizer.py \
+  --firefly data_raw/firefly-train-1.1M.jsonl \
+  --original data_raw/train_v5.jsonl \
+  --out tokenizer/tokenizer_pdf_v1.json \
+  --vocab-size 6374
+```
+
+Build the base packed dataset:
+
+```bash
+python3 training/prepare_data.py \
+  --tokenizer tokenizer/tokenizer_pdf_v1.json \
+  --firefly data_raw/firefly-train-1.1M.jsonl \
+  --original data_raw/train_v5.jsonl \
+  --out packed_base \
+  --original-repeat 6
+```
+
+Build the knowledge fine-tune dataset:
+
+```bash
+python3 training/prepare_knowledge_data.py \
+  --tokenizer tokenizer/tokenizer_pdf_v1.json \
+  --wiki data_raw/wiki0.parquet \
+  --firefly data_raw/firefly-train-1.1M.jsonl \
+  --original data_raw/train_v5.jsonl \
+  --alpaca data_raw/alpaca.json \
+  --sharegpt data_raw/sharegpt_zh.jsonl \
+  --curated training/curated_zh_qa.jsonl \
+  --out packed_knowledge
+```
 
 ## Training commands
 

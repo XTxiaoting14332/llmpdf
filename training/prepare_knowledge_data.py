@@ -156,7 +156,7 @@ def thematic_answer(title, full_text, fallback, max_chars=340):
 def wiki_qa_pairs(title, answer, full_text, rng):
     pairs = [(rng.choice(PROMPTS).format(title), answer)]
     if title in FORMATION_PROMPTS or title in CAUSE_PROMPTS:
-        special_answer = ""
+        special_answer = thematic_answer(title, full_text, answer)
         if special_answer:
             if title in FORMATION_PROMPTS:
                 pairs.append((FORMATION_PROMPTS[title].format(title), special_answer))
