@@ -109,7 +109,7 @@ python3 pdf/make_chat_pdf.py dist/tinygpt27_pdf_stream.bin dist/llmpdf_rebuilt.p
 
 ## 模型效果
 
-27M 版本在窄域中文问答上明显强于之前的 15M 实验版本。附带的评测中，以下问题可以正确回答：
+当前 27M 版本在窄域中文问答上明显强于之前的 15M 实验版，也强于第一个未蒸馏的 27M 发布版。附带的评测中，以下问题可以正确回答：
 
 - `为什么会下雨`
 - `黑洞是什么` / `什么是黑洞` / `黑洞是怎么形成的`
@@ -128,7 +128,6 @@ python3 pdf/make_chat_pdf.py dist/tinygpt27_pdf_stream.bin dist/llmpdf_rebuilt.p
 - 开放域事实仍可能幻觉；
 - 长回答可能退化或截断；
 - 数学、复杂代码、多步推理不可靠；
-- 打招呼后有时会接一句不相关的话；
 - 生成速度强烈依赖查看器；Chromium PDFium 的 jitless JavaScript 环境较慢，Firefox 内置查看器在当前实测中表现最佳。
 
 ## 目录结构
@@ -146,7 +145,7 @@ dist/          准备发布的 demo PDF 和 TGQ 模型
 
 ## 训练
 
-模型从零训练，使用中文指令/对话数据和维基百科派生的知识问答数据，之后再用人工整理的核心问答与回放数据做知识精调。详见 [docs/training.md](docs/training.md)。
+模型先从零训练中文指令/对话和维基百科派生知识问答；当前发布版在此基础上继续训练，混入 Gemma 4 E2B-it 生成的 sequence-level 蒸馏数据、许可证干净的程序化算术/逻辑数据、项目人工整理 QA 和少量回放数据。详见 [docs/training.md](docs/training.md)。
 
 发布版 TGQ 配置：
 
@@ -170,6 +169,6 @@ seq len    256
 ## SHA256
 
 ```text
-f42a3a1415479aaa1238f84bf19c9392564db3e09a912a6c95c158dfe5c8dacd  dist/llmpdf.pdf
-798f58e1d1afde0117a5e6fe08abc1f12270a90344d8c59073b2d312d45d337a  dist/tinygpt27_final.tgq
+600c8353a26fb05a5bc3a6742fb8c6ff439be25f1708d3523ebbc9a633ee337a  dist/llmpdf.pdf
+77c6e564745645b0e99973ccc91a8c56919e6780a4ed85fa37b45298a819c8b3  dist/tinygpt27_final.tgq
 ```

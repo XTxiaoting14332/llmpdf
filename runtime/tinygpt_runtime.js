@@ -681,6 +681,7 @@ var TinyGPT = (function () {
         if (options.utf8Safe !== false && !utf8TokenAllowed(model, state, i)) continue;
         if (options.noRepeatNgram && createsRepeatedNgram(generatedIds, i, options.noRepeatNgram)) continue;
         var score = logits[i];
+        if (i === EOS_ID && options.eosBias) score += options.eosBias;
         if (greedySeen && greedySeen[i]) {
           score = score > 0 ? score / repetitionPenalty : score * repetitionPenalty;
         }
@@ -694,6 +695,7 @@ var TinyGPT = (function () {
 
     var arr = state.sampleArr;
     for (i = 0; i < vocab; i++) arr[i] = logits[i] / temperature;
+    if (options.eosBias) arr[EOS_ID] += options.eosBias;
     if (options.utf8Safe !== false) {
       for (i = 0; i < vocab; i++) {
         if (!utf8TokenAllowed(model, state, i) ||
@@ -779,7 +781,8 @@ var TinyGPT = (function () {
       repetitionPenalty: options && options.repetitionPenalty || 1.05,
       repetitionWindow: options && options.repetitionWindow || 48,
       noRepeatNgram: options && options.noRepeatNgram !== undefined ? options.noRepeatNgram : 0,
-      seed: options && options.seed || 1
+      seed: options && options.seed || 1,
+      eosBias: options && options.eosBias || 0
     };
     this.history = [];
     this.state = null;

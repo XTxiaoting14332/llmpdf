@@ -4,7 +4,7 @@ const fs = require("fs");
 const TinyGPT = require("../runtime/tinygpt_runtime");
 const file = process.argv[2];
 if (!file) {
-  console.error("usage: node eval_tgq.js model.tgq [out.json]");
+  console.error("usage: node eval_tgq.js model.tgq [out.json] [--prompts prompts.json]");
   process.exit(2);
 }
 const prompts = [
@@ -17,15 +17,26 @@ const prompts = [
   "火车和飞机有什么区别", "为什么海水是咸的", "小孩子不爱吃饭怎么办",
   "给我三个保持健康的建议", "什么是光合作用", "怎样缓解工作压力"
 ];
+let evalPrompts = prompts;
+const promptsFlag = process.argv.indexOf("--prompts");
+if (promptsFlag !== -1) {
+  const promptsFile = process.argv[promptsFlag + 1];
+  if (!promptsFile) {
+    console.error("--prompts requires a JSON file path");
+    process.exit(2);
+  }
+  evalPrompts = JSON.parse(fs.readFileSync(promptsFile, "utf8"));
+}
 const model = TinyGPT.load(new Uint8Array(fs.readFileSync(file)));
 const results = [];
-for (const prompt of prompts) {
+for (const prompt of evalPrompts) {
   const chat = TinyGPT.createChat(model, {
     maxNew: 90,
     temperature: 0,
     topK: 40,
     topP: 0.9,
     repetitionPenalty: 1.05,
+    eosBias: 1,
     seed: 1234
   });
   chat.ask(prompt);

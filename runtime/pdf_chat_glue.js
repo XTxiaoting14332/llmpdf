@@ -152,6 +152,7 @@ function pdfStartChatDeferred() {
       topK: 40,
       topP: 0.9,
       repetitionPenalty: 1.05,
+      eosBias: 1,
       repetitionWindow: 48,
       seed: 1234
     });
