@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A small Chinese chat model embedded in a PDF and executed by PDFium JavaScript.">
+  <meta name="description" content="A small Chinese chat model embedded in a PDF and executed by the PDF viewer's JavaScript engine.">
   <title>llmpdf</title>
   <style>
     :root {
@@ -106,9 +106,9 @@
     </div>
 
     <p class="note">
-      请使用 Chromium 或 Edge 等 Chromium 内核浏览器。PDF 首次解析大型 JavaScript payload 可能需要几十秒；这不是页面卡死。
+      实测 Firefox 内置 PDF 查看器表现最佳，生成速度通常明显快于 Chromium PDFium；Chromium / Edge 也可以运行。PDF 首次解析大型 JavaScript payload 可能需要几十秒；这不是页面卡死。
       <br>
-      Use a Chromium-based browser. The first PDF parse can take tens of seconds because the complete model is embedded as JavaScript.
+      Firefox's built-in PDF viewer performs best in manual testing, usually generating noticeably faster than Chromium PDFium. Chromium / Edge also work. The first PDF parse can take tens of seconds because the complete model is embedded as JavaScript.
     </p>
 
     <footer>

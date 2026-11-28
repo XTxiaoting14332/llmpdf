@@ -33,7 +33,7 @@ tinygpt27_final.tgq     27.77 MiB
 ./scripts/download_artifacts.sh
 ```
 
-然后用 Chromium 或 Edge 的内置 PDF 查看器打开：
+然后用 Firefox 的内置 PDF 查看器打开（当前实测表现最佳）；Chromium 或 Edge 也可以运行：
 
 ```text
 dist/llmpdf.pdf
@@ -43,7 +43,8 @@ dist/llmpdf.pdf
 
 注意：
 
-- PDF 内包含约 34 MiB 的 UTF-16BE JavaScript 源码。PDFium 可能需要几十秒解析，之后状态栏才会显示 `JS ready`。
+- PDF 内包含约 34 MiB 的 UTF-16BE JavaScript 源码。Chromium PDFium 可能需要几十秒解析，之后状态栏才会显示 `JS ready`。
+- 实测 Firefox 内置 PDF 查看器生成速度最快；Chromium PDFium 可以运行，但 PDF JavaScript 处于 jitless 执行模式，吐字明显更慢。
 - 第一次生成更慢，因为还需要解码 payload 并初始化模型。
 - 生成过程按 token 分片执行，以尽量避免查看器完全卡死。
 
@@ -97,13 +98,14 @@ python3 pdf/make_chat_pdf.py dist/tinygpt27_pdf_stream.bin dist/llmpdf_rebuilt.p
 
 | 查看器 | 状态 |
 |---|---|
-| Chromium PDF viewer / PDFium | 已在 Linux 上验证 |
+| Firefox 内置 PDF viewer / pdf.js | 已在 Linux 上实测验证；当前表现最佳 |
+| Chromium PDF viewer / PDFium | 已在 Linux 上验证；可运行，但 jitless 执行导致生成较慢 |
 | Microsoft Edge PDF viewer | 理论上可行，未完整验证 |
-| Firefox pdf.js | 未验证，大概率不支持 |
+| Firefox 之外的 generic/web pdf.js | 未验证 |
 | Adobe Acrobat | 未验证 |
 | 手机 PDF 查看器 | 通常不支持 |
 
-这个项目依赖非常具体的 PDF JavaScript 行为，建议把 Chromium PDFium 当作参考实现。
+根据当前实测结果，推荐使用 Firefox 内置 PDF 查看器。Chromium PDFium 仍是表单焦点/事件 workaround 的参考实现，因为这套机制最初是针对 PDFium 行为设计的。
 
 ## 模型效果
 
@@ -127,7 +129,7 @@ python3 pdf/make_chat_pdf.py dist/tinygpt27_pdf_stream.bin dist/llmpdf_rebuilt.p
 - 长回答可能退化或截断；
 - 数学、复杂代码、多步推理不可靠；
 - 打招呼后有时会接一句不相关的话；
-- PDFium 的 jitless JavaScript 环境下生成速度较慢。
+- 生成速度强烈依赖查看器；Chromium PDFium 的 jitless JavaScript 环境较慢，Firefox 内置查看器在当前实测中表现最佳。
 
 ## 目录结构
 

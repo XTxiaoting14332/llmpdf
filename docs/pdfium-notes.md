@@ -1,6 +1,6 @@
 # PDFium integration notes
 
-This project depends on behavior observed in Chromium's built-in PDF viewer. These notes record the important implementation details.
+This project was originally implemented against behavior observed in Chromium's built-in PDF viewer. These notes record the important PDFium-specific implementation details. Manual testing later showed that Firefox's built-in PDF viewer currently gives the best runtime performance, because Firefox does not use PDFium and executes PDF scripting through its own sandboxed JavaScript environment. The form/event workaround below is still documented as PDFium behavior because that is where it was reverse-engineered and verified first.
 
 ## JavaScript payload embedding
 
@@ -21,6 +21,10 @@ Chromium PDFium uses a restricted JavaScript environment:
 - long synchronous work can freeze the viewer.
 
 The runtime therefore uses plain typed arrays and incremental generation through `app.setInterval()`.
+
+## Firefox performance note
+
+Manual testing on Linux shows that Firefox's built-in PDF viewer currently produces tokens fastest. This is plausible because Chromium PDFium deliberately runs PDF JavaScript with V8 in jitless mode, while Firefox's built-in pdf.js scripting path uses the browser's sandboxed SpiderMonkey environment. The exact speedup depends on Firefox version, CPU, and scripting configuration. This observation applies to Firefox's built-in viewer; generic/web pdf.js deployments may use a different scripting sandbox and should be tested separately.
 
 ## Form/event workaround
 

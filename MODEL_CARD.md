@@ -84,4 +84,4 @@ Because parts of the training mixture are non-commercial, research-only, GPL-lic
 
 ## Runtime characteristics
 
-The handwritten JavaScript runtime is designed for restricted environments. In Node.js with `--jitless`, the 27M model runs at roughly one token per second on the development machine. PDFium performance varies by CPU and viewer version. The first PDF open may require tens of seconds because the large JavaScript stream must be parsed.
+The handwritten JavaScript runtime is designed for restricted environments. In Node.js with `--jitless`, the 27M model runs at roughly one token per second on the development machine. In manual PDF-viewer testing, Firefox's built-in viewer performed best; Chromium PDFium is slower because PDF JavaScript runs in a jitless V8 environment. Performance varies by CPU and viewer version. The first PDF open may require tens of seconds because the large JavaScript stream must be parsed.

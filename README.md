@@ -33,7 +33,7 @@ Download the release assets first:
 ./scripts/download_artifacts.sh
 ```
 
-Then open this file in Chromium or Edge's built-in PDF viewer:
+Then open this file in Firefox's built-in PDF viewer (the best performer in current manual testing); Chromium or Edge also work:
 
 ```text
 dist/llmpdf.pdf
@@ -43,7 +43,8 @@ You can also download `llmpdf.pdf` directly from [GitHub Releases](https://githu
 
 Notes:
 
-- The PDF contains about 34 MiB of UTF-16BE JavaScript source. PDFium may take tens of seconds to parse it before `JS ready` appears.
+- The PDF contains about 34 MiB of UTF-16BE JavaScript source. Chromium PDFium may take tens of seconds to parse it before `JS ready` appears.
+- Firefox's built-in PDF viewer produced the fastest generation in manual testing. Chromium PDFium works, but PDF JavaScript runs in jitless mode and therefore emits tokens noticeably more slowly.
 - The first generation is slower because the payload is decoded and the model is initialized.
 - Generation is intentionally incremental so the viewer remains mostly responsive.
 
@@ -97,13 +98,14 @@ The repository root includes a static `index.html` and `vercel.json`. To deploy 
 
 | Viewer | Status |
 |---|---|
-| Chromium PDF viewer / PDFium | Verified on Linux |
+| Firefox built-in PDF viewer / pdf.js | Verified manually on Linux; best observed performance |
+| Chromium PDF viewer / PDFium | Verified on Linux; works, but slower because of jitless execution |
 | Microsoft Edge PDF viewer | Expected to work; not fully verified |
-| Firefox pdf.js | Not verified; likely unsupported |
+| Generic/web pdf.js outside Firefox | Not verified |
 | Adobe Acrobat | Not verified |
 | Mobile PDF viewers | Generally unsupported |
 
-The demo relies on PDF JavaScript behavior that is highly viewer-specific. Treat Chromium PDFium as the reference target.
+Firefox's built-in PDF viewer is currently recommended based on manual testing. Chromium PDFium remains the reference implementation for the form focus/event workaround because that mechanism was originally developed against PDFium behavior.
 
 ## Model quality
 
@@ -127,7 +129,7 @@ Known limitations:
 - long answers may degrade or truncate;
 - math, complex code, and multi-step reasoning are unreliable;
 - greetings may append irrelevant boilerplate;
-- generation is slow under PDFium's jitless JavaScript execution.
+- generation speed depends heavily on the viewer; Chromium PDFium is slow because of jitless JavaScript execution, while Firefox's built-in viewer performed best in manual testing.
 
 ## Repository layout
 
