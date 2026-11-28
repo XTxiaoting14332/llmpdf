@@ -7,11 +7,11 @@
 当前demo使用一个 **2726 万参数**的 decoder-only Transformer，量化到自定义 Q8 格式。模型、tokenizer、推理 runtime 和聊天 UI 全部包含在同一个 PDF 中：
 
 ```text
-dist/chat_v6.pdf          27.86 MiB
+dist/llmpdf.pdf          27.86 MiB
 dist/tinygpt27_final.tgq  27.77 MiB
 ```
 
-![PDFium smoke test](docs/images/chat_v6_pdfium_smoke.png)
+![PDFium smoke test](docs/images/llmpdf_pdfium_smoke.png)
 
 ## 这个项目是什么
 
@@ -30,7 +30,7 @@ dist/tinygpt27_final.tgq  27.77 MiB
 用 Chromium 或 Edge 的内置 PDF 查看器打开：
 
 ```text
-dist/chat_v6.pdf
+dist/llmpdf.pdf
 ```
 
 注意：
@@ -76,7 +76,7 @@ make build-pdf
 ```bash
 python3 pdf/make_payload_js.py dist/tinygpt27_final.tgq dist/tgq_payload_utf16_27m.js --mode utf16be
 python3 pdf/build_pdf_bundle.py dist/tgq_payload_utf16_27m.js dist/tinygpt27_pdf_stream.bin
-python3 pdf/make_chat_pdf.py dist/tinygpt27_pdf_stream.bin dist/chat_v6_rebuilt.pdf
+python3 pdf/make_chat_pdf.py dist/tinygpt27_pdf_stream.bin dist/llmpdf_rebuilt.pdf
 ```
 
 ## 兼容性
@@ -154,6 +154,6 @@ seq len    256
 ## SHA256
 
 ```text
-f42a3a1415479aaa1238f84bf19c9392564db3e09a912a6c95c158dfe5c8dacd  dist/chat_v6.pdf
+f42a3a1415479aaa1238f84bf19c9392564db3e09a912a6c95c158dfe5c8dacd  dist/llmpdf.pdf
 798f58e1d1afde0117a5e6fe08abc1f12270a90344d8c59073b2d312d45d337a  dist/tinygpt27_final.tgq
 ```

@@ -7,11 +7,11 @@ A proof-of-concept that embeds a small Chinese chat model directly into a PDF fi
 The current demo uses a **27.26M-parameter** decoder-only transformer, quantized to a custom Q8 format. The model, tokenizer, inference runtime, and chat UI are all contained in one PDF:
 
 ```text
-dist/chat_v6.pdf          27.86 MiB
+dist/llmpdf.pdf          27.86 MiB
 dist/tinygpt27_final.tgq  27.77 MiB
 ```
 
-![PDFium smoke test](docs/images/chat_v6_pdfium_smoke.png)
+![PDFium smoke test](docs/images/llmpdf_pdfium_smoke.png)
 
 ## What this is
 
@@ -30,7 +30,7 @@ This is **not** a general-purpose ChatGPT replacement. It is a narrow-domain toy
 Open this file in Chromium or Edge's built-in PDF viewer:
 
 ```text
-dist/chat_v6.pdf
+dist/llmpdf.pdf
 ```
 
 Notes:
@@ -76,7 +76,7 @@ Equivalent manual commands:
 ```bash
 python3 pdf/make_payload_js.py dist/tinygpt27_final.tgq dist/tgq_payload_utf16_27m.js --mode utf16be
 python3 pdf/build_pdf_bundle.py dist/tgq_payload_utf16_27m.js dist/tinygpt27_pdf_stream.bin
-python3 pdf/make_chat_pdf.py dist/tinygpt27_pdf_stream.bin dist/chat_v6_rebuilt.pdf
+python3 pdf/make_chat_pdf.py dist/tinygpt27_pdf_stream.bin dist/llmpdf_rebuilt.pdf
 ```
 
 ## Verified compatibility
@@ -154,6 +154,6 @@ In particular, parts of the training mixture derive from datasets that are non-c
 ## SHA256
 
 ```text
-f42a3a1415479aaa1238f84bf19c9392564db3e09a912a6c95c158dfe5c8dacd  dist/chat_v6.pdf
+f42a3a1415479aaa1238f84bf19c9392564db3e09a912a6c95c158dfe5c8dacd  dist/llmpdf.pdf
 798f58e1d1afde0117a5e6fe08abc1f12270a90344d8c59073b2d312d45d337a  dist/tinygpt27_final.tgq
 ```

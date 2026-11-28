@@ -2,7 +2,7 @@
 
 ## Summary
 
-`dist/tinygpt27_final.tgq` is a 27.26M-parameter decoder-only Chinese chat model trained from scratch for the llmpdf proof-of-concept. It is quantized into the project's TGQ8 format and embedded into `dist/chat_v6.pdf` together with a byte-level BPE tokenizer and a pure-JavaScript inference runtime.
+`dist/tinygpt27_final.tgq` is a 27.26M-parameter decoder-only Chinese chat model trained from scratch for the llmpdf proof-of-concept. It is quantized into the project's TGQ8 format and embedded into `dist/llmpdf.pdf` together with a byte-level BPE tokenizer and a pure-JavaScript inference runtime.
 
 The model is intended as a narrow-domain demonstration artifact, not as a production assistant.
 

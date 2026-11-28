@@ -40,7 +40,7 @@ The exact training mixture was constructed programmatically and is documented in
 
 ## Conservative licensing position
 
-The source code is MIT-licensed. The trained model weights (`dist/tinygpt27_final.tgq`) and the generated PDF (`dist/chat_v6.pdf`) are published only as research/demo artifacts. Until the training mixture is replaced or a legal review concludes otherwise, treat those artifacts as:
+The source code is MIT-licensed. The trained model weights (`dist/tinygpt27_final.tgq`) and the generated PDF (`dist/llmpdf.pdf`) are published only as research/demo artifacts. Until the training mixture is replaced or a legal review concludes otherwise, treat those artifacts as:
 
 ```text
 non-commercial research and demonstration use only

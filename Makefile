@@ -2,7 +2,7 @@ PYTHON ?= python3
 TGQ ?= dist/tinygpt27_final.tgq
 PAYLOAD ?= dist/tgq_payload_utf16_27m.js
 STREAM ?= dist/tinygpt27_pdf_stream.bin
-OUT ?= dist/chat_v6_rebuilt.pdf
+OUT ?= dist/llmpdf_rebuilt.pdf
 
 .PHONY: test eval bench build-pdf clean-generated
 

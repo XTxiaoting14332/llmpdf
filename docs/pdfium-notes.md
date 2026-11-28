@@ -8,7 +8,7 @@ The model is embedded directly in the document-level JavaScript `/JS` stream rat
 
 The payload encoder maps every two payload bytes into one UTF-16 code unit and then encodes the whole script as UTF-16BE. Code units in the surrogate range `D800-DFFF` are escaped as `\uXXXX`; unescaped surrogates would make the text stream invalid Unicode.
 
-Typical overhead is around 1.2x before PDF compression. The resulting `chat_v6.pdf` is 27.86 MiB for a 27.77 MiB TGQ payload because PDF stream compression recovers part of the encoding overhead.
+Typical overhead is around 1.2x before PDF compression. The resulting `llmpdf.pdf` is 27.86 MiB for a 27.77 MiB TGQ payload because PDF stream compression recovers part of the encoding overhead.
 
 ## Viewer constraints
 

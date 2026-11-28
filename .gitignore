@@ -9,7 +9,7 @@ node_modules/
 # Generated rebuild intermediates. The release-staging PDF/TGQ in dist/ are intentionally not ignored.
 dist/tgq_payload_utf16_27m.js
 dist/tinygpt27_pdf_stream.bin
-dist/chat_v6_rebuilt.pdf
+dist/llmpdf_rebuilt.pdf
 
 # Local training/data outputs
 /data_raw/
