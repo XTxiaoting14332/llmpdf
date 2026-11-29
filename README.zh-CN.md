@@ -4,10 +4,10 @@
 
 这是一个概念验证项目：把一个中文小型对话模型直接嵌入 PDF 文件，并利用 PDF 查看器自带的 JavaScript 引擎运行推理。
 
-当前 v0.2.0 release 使用一个 **2726 万参数**的 decoder-only Transformer，量化到自定义 Q8 格式。模型、tokenizer、推理 runtime 和聊天 UI 全部包含在同一个 PDF 中。大型二进制文件不放进 Git 历史，而是作为 GitHub Release 附件发布。源码树里更新的实验性知识库版本见下文：
+当前 v0.3.0 release 使用一个 **2726 万参数**的 decoder-only Transformer，量化到自定义 Q8 格式，并额外内嵌确定性的中文维基百科知识库。模型、tokenizer、知识卡片、推理 runtime 和聊天 UI 全部包含在同一个 PDF 中。大型二进制文件不放进 Git 历史，而是作为 GitHub Release 附件发布：
 
 ```text
-llmpdf.pdf              27.86 MiB
+llmpdf.pdf              29.10 MiB
 tinygpt27_final.tgq     27.77 MiB
 ```
 
@@ -44,7 +44,7 @@ dist/llmpdf.pdf
 
 注意：
 
-- PDF 内包含约 34 MiB 的 UTF-16BE JavaScript 源码。Chromium PDFium 可能需要几十秒解析，之后状态栏才会显示 `JS ready`。
+- PDF 内包含约 36.6 MiB 的 UTF-16BE JavaScript 源码。Chromium PDFium 可能需要几十秒解析，之后状态栏才会显示 `JS ready`。
 - 实测 Firefox 内置 PDF 查看器生成速度最快；Chromium PDFium 可以运行，但 PDF JavaScript 处于 jitless 执行模式，吐字明显更慢。
 - 第一次生成更慢，因为还需要解码 payload 并初始化模型。
 - 生成过程按 token 分片执行，以尽量避免查看器完全卡死。
@@ -97,7 +97,7 @@ python3 pdf/make_chat_pdf.py dist/tinygpt27_pdf_stream.bin dist/llmpdf_rebuilt.p
 
 ## 内嵌知识库 demo
 
-当前源码可以构建一个实验性的检索增强 PDF。它内嵌 3,943 张紧凑知识卡片，来源是中文维基百科基础条目体系：全球第三级基础条目，以及中文领域基础条目里的人物、历史、地理、文化子列表。卡片保存在 `kb/kb_zhwiki_vital.jsonl`，并和模型一起嵌入同一个压缩后的 PDF JavaScript payload。
+v0.3.0 是一个实验性的检索增强 PDF release。它内嵌 3,943 张紧凑知识卡片，来源是中文维基百科基础条目体系：全球第三级基础条目，以及中文领域基础条目里的人物、历史、地理、文化子列表。卡片保存在 `kb/kb_zhwiki_vital.jsonl`，并和模型一起嵌入同一个压缩后的 PDF JavaScript payload。
 
 检索过程完全本地、确定性执行：
 

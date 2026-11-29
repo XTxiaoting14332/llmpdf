@@ -4,10 +4,10 @@
 
 A proof-of-concept that embeds a small Chinese chat model directly into a PDF file and runs it with the PDF viewer's JavaScript engine.
 
-The current v0.2.0 release uses a **27.26M-parameter** decoder-only transformer, quantized to a custom Q8 format. The model, tokenizer, inference runtime, and chat UI are all contained in one PDF. Large artifacts are distributed as GitHub Release assets rather than tracked in Git history. The newer experimental knowledge-base build in this source tree is described below:
+The current v0.3.0 release uses a **27.26M-parameter** decoder-only transformer, quantized to a custom Q8 format, plus an embedded deterministic Chinese Wikipedia knowledge base. The model, tokenizer, knowledge cards, inference runtime, and chat UI are all contained in one PDF. Large artifacts are distributed as GitHub Release assets rather than tracked in Git history:
 
 ```text
-llmpdf.pdf              27.86 MiB
+llmpdf.pdf              29.10 MiB
 tinygpt27_final.tgq     27.77 MiB
 ```
 
@@ -44,7 +44,7 @@ You can also download `llmpdf.pdf` directly from [GitHub Releases](https://githu
 
 Notes:
 
-- The PDF contains about 34 MiB of UTF-16BE JavaScript source. Chromium PDFium may take tens of seconds to parse it before `JS ready` appears.
+- The PDF contains about 36.6 MiB of UTF-16BE JavaScript source. Chromium PDFium may take tens of seconds to parse it before `JS ready` appears.
 - Firefox's built-in PDF viewer produced the fastest generation in manual testing. Chromium PDFium works, but PDF JavaScript runs in jitless mode and therefore emits tokens noticeably more slowly.
 - The first generation is slower because the payload is decoded and the model is initialized.
 - Generation is intentionally incremental so the viewer remains mostly responsive.
@@ -97,7 +97,7 @@ The repository root includes a static `index.html` and `vercel.json`. To deploy 
 
 ## Embedded knowledge-base demo
 
-The current source tree can build an experimental retrieval-augmented PDF. It embeds 3,943 compact knowledge cards derived from the Chinese Wikipedia vital-article lists: the global Level-3 list plus the Chinese-domain people, history, geography, and culture lists. The cards are stored in `kb/kb_zhwiki_vital.jsonl` and embedded in the same compressed PDF JavaScript payload as the model.
+v0.3.0 is an experimental retrieval-augmented PDF release. It embeds 3,943 compact knowledge cards derived from the Chinese Wikipedia vital-article lists: the global Level-3 list plus the Chinese-domain people, history, geography, and culture lists. The cards are stored in `kb/kb_zhwiki_vital.jsonl` and embedded in the same compressed PDF JavaScript payload as the model.
 
 Retrieval is deterministic and local:
 

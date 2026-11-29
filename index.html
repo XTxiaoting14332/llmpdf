@@ -93,10 +93,10 @@
   <main>
     <h1>llmpdf</h1>
     <p>
-      一个嵌入在 PDF 文件里的 27M 参数中文聊天模型。当前 v0.2.0 版本使用 Gemma 4 E2B-it 蒸馏数据精调；模型、tokenizer、推理 runtime 和聊天界面全部由 PDF 内置 JavaScript 在本地执行。
+      一个嵌入在 PDF 文件里的 27M 参数中文聊天模型。当前 v0.3.0 版本在 Gemma 4 E2B-it 蒸馏模型的基础上，额外内嵌 3,943 张中文维基百科知识卡；命中事实问题时直接本地检索回答，其他问题仍由原模型生成。
     </p>
     <p class="muted">
-      A 27M-parameter Chinese chat model embedded directly in a PDF and executed locally by the viewer's JavaScript engine. v0.2.0 is fine-tuned with Gemma 4 E2B-it distillation data.
+      A 27M-parameter Chinese chat model embedded directly in a PDF and executed locally by the viewer's JavaScript engine. v0.3.0 adds 3,943 embedded Chinese Wikipedia knowledge cards: factual hits are answered by deterministic local retrieval, while other prompts fall back to the Gemma 4-distilled model.
     </p>
 
     <div class="actions">
@@ -111,7 +111,7 @@
     </p>
 
     <footer>
-      Research/demo artifact. Model output can be wrong. Current release: <a href="https://github.com/XTxiaoting14332/llmpdf/releases/tag/v0.2.0">v0.2.0</a>. See the
+      Research/demo artifact. Model output can be wrong. Embedded knowledge cards reproduce Chinese Wikipedia text under CC BY-SA 4.0; redistribution must preserve attribution and share-alike obligations. Current release: <a href="https://github.com/XTxiaoting14332/llmpdf/releases/tag/v0.3.0">v0.3.0</a>. See the
       <a href="https://github.com/XTxiaoting14332/llmpdf">repository</a> for documentation, evaluation results, and licensing notes.
     </footer>
   </main>

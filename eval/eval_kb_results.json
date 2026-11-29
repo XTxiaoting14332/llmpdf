@@ -1,0 +1,267 @@
+{
+  "entries": 3943,
+  "positive": "23/23",
+  "negative": "14/14",
+  "score": "37/37",
+  "rows": [
+    {
+      "query": "长江有多长？",
+      "expected": "6300公里",
+      "hit": true,
+      "ok": true,
+      "answer": "长江全长6300公里。"
+    },
+    {
+      "query": "黄河有多长？",
+      "expected": "5464千米",
+      "hit": true,
+      "ok": true,
+      "answer": "黄河全长5464千米。"
+    },
+    {
+      "query": "亚马逊河有多长？",
+      "expected": "6,437公里",
+      "hit": true,
+      "ok": true,
+      "answer": "亚马逊河全长6,437公里。"
+    },
+    {
+      "query": "法国的首都是哪里？",
+      "expected": "巴黎",
+      "hit": true,
+      "ok": true,
+      "answer": "法国的首都是巴黎。"
+    },
+    {
+      "query": "日本的首都是哪里？",
+      "expected": "東京",
+      "hit": true,
+      "ok": true,
+      "answer": "日本的首都是東京。"
+    },
+    {
+      "query": "美国的首都是哪里？",
+      "expected": "华盛顿哥伦比亚特区",
+      "hit": true,
+      "ok": true,
+      "answer": "美国的首都是华盛顿哥伦比亚特区。"
+    },
+    {
+      "query": "中国的首都是哪里？",
+      "expected": "北京市",
+      "hit": true,
+      "ok": true,
+      "answer": "中国的首都是北京市。"
+    },
+    {
+      "query": "珠穆朗玛峰有多高？",
+      "expected": "8848.86米",
+      "hit": true,
+      "ok": true,
+      "answer": "珠穆朗玛峰海拔8848.86米。"
+    },
+    {
+      "query": "黑洞是什么？",
+      "expected": "引力",
+      "hit": true,
+      "ok": true,
+      "answer": "黑洞（英語：black hole）是一種天體，因自身極高的密度而產生極大的引力，以致所有的粒子與光等電磁輻射都無法逃逸。廣義相對論預測，足夠緊密的質量可以扭曲時空形成黑洞；不可能從該區域逃離的邊界稱為事件視界。"
+    },
+    {
+      "query": "地球是什么？",
+      "expected": "行星",
+      "hit": true,
+      "ok": true,
+      "answer": "地球是太阳系中由內向外的第三顆行星，与太阳平均距离149,597,870公里（1天文單位），位于太阳系宜居带正中位置。地球质量约为5.972×1024公斤，平均半径约6,371公里，平均密度5.52g/cm3，是太阳系最大的一个岩石行星，也是太阳系所有天体中密度最高的。"
+    },
+    {
+      "query": "元素周期表是什么？",
+      "expected": "元素",
+      "hit": true,
+      "ok": true,
+      "answer": "元素週期表是依原子序數、核外電子排布情况和化学性质的相似性来排列化学元素的表格。一如其名，元素週期表的排列展现元素性质的週期性趋势。"
+    },
+    {
+      "query": "北京市是什么？",
+      "expected": "首都",
+      "hit": true,
+      "ok": true,
+      "answer": "北京市，简称“京”，旧称幽州、燕京、北平，是中华人民共和国的首都及直辖市，也是中国的政治、文化、科技、教育、军事和国际交往中心。北京是一座全球城市，也是世界人口第三多的城市和人口最多的首都。"
+    },
+    {
+      "query": "上海是什么城市？",
+      "expected": "直",
+      "hit": true,
+      "ok": true,
+      "answer": "上海市，简称沪，别称申，是中华人民共和国直轄市，因吴淞江下游原有支流上海浦得名。“沪”，源于晋朝时期当地捕鱼工具“扈”，江流入海处称“渎”，吴淞江下游一带遂称“扈渎”，后改为“沪”。"
+    },
+    {
+      "query": "故宫是什么？",
+      "expected": "皇",
+      "hit": true,
+      "ok": true,
+      "answer": "故宮，又稱紫禁城（滿語：ᡩᠠᠪᡴᡡᡵᡳᡩᠣᡵᡤᡳᡥᠣᡨ᠋ᠣᠨ，穆麟德轉寫：dabkūri dorgi hoton），是中国明清兩朝二十四位皇帝的皇宮。故宮始建于明成祖永樂四年（1406年），以南京故宫为蓝本营建，永樂十八年（1420年）落成。"
+    },
+    {
+      "query": "李白是谁？",
+      "expected": "唐朝诗人",
+      "hit": true,
+      "ok": true,
+      "answer": "李白（701年—762年），字太白，號稱「詩仙」，自號「青蓮居士」，唐朝诗人。李白的家世根據不同學者的考證和推論，有「蜀地漢人」、「西域漢人」及「西域外族」等說。"
+    },
+    {
+      "query": "岳飞是谁？",
+      "expected": "南宋",
+      "hit": true,
+      "ok": true,
+      "answer": "岳飛（1103年3月24日—1142年1月27日），字鵬舉，宋朝相州汤阴（今河南省安阳市汤阴县）人。南宋抗金名将及民族英雄，官至少保、枢密副使，受封武昌郡开国公。"
+    },
+    {
+      "query": "爱因斯坦是谁？",
+      "expected": "相对论",
+      "hit": true,
+      "ok": true,
+      "answer": "阿尔伯特·爱因斯坦（德語：Albert Einstein，1879年3月14日—1955年4月18日），德国猶太裔理論物理學家，拥有瑞士和美国国籍。其创立了現代物理學的兩大支柱的相对论及量子力学，也是质能等价的發現者。"
+    },
+    {
+      "query": "第二次世界大战是什么时候？",
+      "expected": "1939",
+      "hit": true,
+      "ok": true,
+      "answer": "第二次世界大戰是1939年至1945年發生的全球軍事衝突，交戰雙方分為同盟國和軸心國，涉及彼時大多數國家。"
+    },
+    {
+      "query": "火星是什么？",
+      "expected": "行星",
+      "hit": true,
+      "ok": true,
+      "answer": "火星（英語：Mars；天文符號：♂），古名熒惑，是離太陽第四近的行星，也是太阳系中仅次于水星的第二小的行星，为太陽系里四顆類地行星之一。由于火星地表廣泛的分佈著氧化鐵，其主要呈現為橘紅色，因此亦被称为“红色星球”。"
+    },
+    {
+      "query": "太阳是什么？",
+      "expected": "恆星",
+      "hit": true,
+      "ok": true,
+      "answer": "太陽是位於太陽系中心的恆星，它是一個近乎完美的熱電漿理想球體，通過其核心的核融合反應加熱到白熾。太陽主要以可見光、紫外線和紅外線的形式輻射能量，是地球上生命最重要的能量來源。"
+    },
+    {
+      "query": "长城是干什么的？",
+      "expected": "抵御",
+      "hit": true,
+      "ok": true,
+      "answer": "长城是在中國大陸華北一帶歷朝修筑的大規模軍用隔離牆的统称，旨在抵御来自欧亚草原的游牧民族入侵。长城並非單一結構，而是分成多節矗立於險要之處，並設有多個關口，實際上亦是帝國邊境經濟貿易的重要一環，东西段與前後關卡加總起來可绵延上万華里（約4500-6000公里），因此又称作万里长城。"
+    },
+    {
+      "query": "恐龙是什么？",
+      "expected": "爬行动物",
+      "hit": true,
+      "ok": true,
+      "answer": "恐龙（英語：dinosaur）是蜥形纲双孔亚纲主龙类恐龍總目（學名：Dinosauria）下所有四足类脊椎动物的統稱，是繁盛于显生宙中生代的一大类陆生和半水生爬行动物，也是大众文化中最著名的古生物类群。"
+    },
+    {
+      "query": "什么是人工智能？",
+      "expected": "学习",
+      "hit": true,
+      "ok": true,
+      "answer": "人工智能（英語：artificial intelligence，缩写为AI）指让计算机完成那些以往需要人类智慧才能应付的任务，比如学习、推理、解决问题、感知和决策。它横跨工程学、数学和计算机科学，目标是研究并开发相关方法和软件，让机器能感知环境、运用学习和智能采取行动，从而更可能达成既定目标。"
+    },
+    {
+      "query": "你好",
+      "expected": "<no KB hit>",
+      "hit": false,
+      "ok": true,
+      "answer": null
+    },
+    {
+      "query": "60的25%是多少",
+      "expected": "<no KB hit>",
+      "hit": false,
+      "ok": true,
+      "answer": null
+    },
+    {
+      "query": "帮我写一句新年祝福",
+      "expected": "<no KB hit>",
+      "hit": false,
+      "ok": true,
+      "answer": null
+    },
+    {
+      "query": "为什么会下雨",
+      "expected": "<no KB hit>",
+      "hit": false,
+      "ok": true,
+      "answer": null
+    },
+    {
+      "query": "地球为什么会有四季",
+      "expected": "<no KB hit>",
+      "hit": false,
+      "ok": true,
+      "answer": null
+    },
+    {
+      "query": "黑洞是怎么形成的",
+      "expected": "<no KB hit>",
+      "hit": false,
+      "ok": true,
+      "answer": null
+    },
+    {
+      "query": "怎样开始学习 Python",
+      "expected": "<no KB hit>",
+      "hit": false,
+      "ok": true,
+      "answer": null
+    },
+    {
+      "query": "用 Python 怎么反转一个列表",
+      "expected": "<no KB hit>",
+      "hit": false,
+      "ok": true,
+      "answer": null
+    },
+    {
+      "query": "Git 怎么撤销最后一次提交",
+      "expected": "<no KB hit>",
+      "hit": false,
+      "ok": true,
+      "answer": null
+    },
+    {
+      "query": "SQL 里的 WHERE 有什么用",
+      "expected": "<no KB hit>",
+      "hit": false,
+      "ok": true,
+      "answer": null
+    },
+    {
+      "query": "股票和基金有什么区别",
+      "expected": "<no KB hit>",
+      "hit": false,
+      "ok": true,
+      "answer": null
+    },
+    {
+      "query": "地震时应该怎么办",
+      "expected": "<no KB hit>",
+      "hit": false,
+      "ok": true,
+      "answer": null
+    },
+    {
+      "query": "什么是通货膨胀",
+      "expected": "<no KB hit>",
+      "hit": false,
+      "ok": true,
+      "answer": null
+    },
+    {
+      "query": "神经网络的权重是什么",
+      "expected": "<no KB hit>",
+      "hit": false,
+      "ok": true,
+      "answer": null
+    }
+  ]
+}
