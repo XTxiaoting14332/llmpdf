@@ -23,3 +23,6 @@ dist/llmpdf_rebuilt.pdf
 
 # Vercel static build output
 /public/
+
+# Large MediaWiki extract cache used only to rebuild the KB incrementally
+kb/vital_extract_cache.json

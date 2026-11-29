@@ -138,8 +138,22 @@ function pdfStartChatDeferred() {
 
     if (outputField) outputField.value = (outputField.value || "") + "你: " + text + "\nAI: ";
     inputField.value = "";
-    pdfSetStatus("加载模型");
 
+    pdfSetStatus("检索知识库");
+    var knowledgeAnswer = null;
+    try {
+      knowledgeAnswer = KnowledgeBase.answer(text);
+    } catch (kbErr) {
+      knowledgeAnswer = null;
+    }
+    if (knowledgeAnswer) {
+      pdfAppendOutput(knowledgeAnswer + "\n");
+      pdfResetSpeed(null);
+      pdfSetStatus("完成");
+      return;
+    }
+
+    pdfSetStatus("加载模型");
     var st = pdfLlmInit();
     if (st.timer) {
       app.clearInterval(st.timer);

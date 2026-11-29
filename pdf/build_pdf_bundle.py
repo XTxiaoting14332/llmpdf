@@ -15,6 +15,7 @@ def main():
     repo_root = Path(__file__).resolve().parent.parent
     ap.add_argument("--runtime", type=Path, default=repo_root / "runtime" / "tinygpt_runtime.js")
     ap.add_argument("--decoder", type=Path, default=repo_root / "runtime" / "tgq_payload_decoder.js")
+    ap.add_argument("--kb-runtime", type=Path, default=repo_root / "runtime" / "kb_runtime.js")
     ap.add_argument("--glue", type=Path, default=repo_root / "runtime" / "pdf_chat_glue.js")
     args = ap.parse_args()
 
@@ -24,7 +25,7 @@ def main():
 
     out = bytearray(b"\xfe\xff")
     out.extend(payload[2:])
-    for path in [args.decoder, args.runtime, args.glue]:
+    for path in [args.decoder, args.runtime, args.kb_runtime, args.glue]:
         text = path.read_text(encoding="utf-8")
         out.extend(utf16be_text("\n// ---- " + path.name + " ----\n"))
         out.extend(utf16be_text(text))

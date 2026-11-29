@@ -8,7 +8,7 @@ The model is embedded directly in the document-level JavaScript `/JS` stream rat
 
 The payload encoder maps every two payload bytes into one UTF-16 code unit and then encodes the whole script as UTF-16BE. Code units in the surrogate range `D800-DFFF` are escaped as `\uXXXX`; unescaped surrogates would make the text stream invalid Unicode.
 
-Typical overhead is around 1.2x before PDF compression. The resulting `llmpdf.pdf` is 27.86 MiB for a 27.77 MiB TGQ payload because PDF stream compression recovers part of the encoding overhead.
+Typical overhead is around 1.2x before PDF compression. The model-only `llmpdf.pdf` was 27.86 MiB for a 27.77 MiB TGQ payload because PDF stream compression recovers part of the encoding overhead. The experimental build additionally embeds about 2.5 MiB of JSONL knowledge cards in the same payload; the resulting PDF is about 29.10 MiB, so the compressed size cost is only about 1.2 MiB.
 
 ## Viewer constraints
 
@@ -43,6 +43,12 @@ The demo uses this workaround:
 4. the validate action stores `event.value` and starts generation after a short timeout.
 
 This is viewer-specific and should be treated as a PDFium compatibility hack, not portable PDF behavior.
+
+## Embedded knowledge-base retrieval
+
+The experimental knowledge-enabled build stores a second packed byte payload (`KB_PACKED`) next to the model payload. At the first user query the retriever decodes it as UTF-8 JSONL, builds a small in-memory entity/alias list, and scans it with normalized longest-match rules. For the current 3,943-card corpus this linear scan is fast enough in PDFium and avoids the additional size/complexity of a serialized inverted index.
+
+Knowledge hits are answered directly from the embedded card. The language model is used only when retrieval misses or when the query is classified as how-to, arithmetic, code, translation, or multi-step reasoning. This is intentional: the 27M model is small enough that asking it to memorize or faithfully repeat encyclopedic facts would reintroduce hallucinations.
 
 ## Decode-speed readout
 

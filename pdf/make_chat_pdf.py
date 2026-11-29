@@ -165,8 +165,14 @@ ET
     send = make_text_button(page_ref, "send", [40, 34, 150, 66], "Send", "")
     send.pop(name("/A"), None)
     reset = make_button(page_ref, "reset", [165, 34, 275, 66], "Clear", "pdfResetChat();")
+    attribution = make_inline_display_field(
+        page_ref,
+        "kb_attribution",
+        [292, 42, 572, 64],
+        "KB source: Chinese Wikipedia (CC BY-SA 4.0)"
+    )
 
-    for obj in [output, speed, input_field, status, send, reset]:
+    for obj in [output, speed, input_field, status, send, reset, attribution]:
         ref = writer._add_object(obj)
         annotations.append(ref)
         fields.append(ref)

@@ -28,7 +28,7 @@ def utf16be_units(text: str) -> bytes:
     return bytes(out)
 
 
-def make_utf16_payload(data: bytes) -> bytes:
+def packed_js_variable(data: bytes, length_name: str, packed_name: str) -> str:
     original_len = len(data)
     packed = bytearray(data)
     if len(packed) & 1:
@@ -37,7 +37,13 @@ def make_utf16_payload(data: bytes) -> bytes:
     for i in range(0, len(packed), 2):
         code = packed[i] | (packed[i + 1] << 8)
         chars.append(js_escape_code(code))
-    source = "var TGQ_BYTE_LENGTH=%d;\nvar TGQ_PACKED='%s';\n" % (original_len, "".join(chars))
+    return "var %s=%d;\nvar %s='%s';\n" % (length_name, original_len, packed_name, "".join(chars))
+
+
+def make_utf16_payload(data: bytes, kb_data: bytes = None) -> bytes:
+    source = packed_js_variable(data, "TGQ_BYTE_LENGTH", "TGQ_PACKED")
+    if kb_data is not None:
+        source += packed_js_variable(kb_data, "KB_BYTE_LENGTH", "KB_PACKED")
     return b"\xfe\xff" + utf16be_units(source)
 
 
@@ -55,16 +61,19 @@ def main():
     ap.add_argument("input", type=Path)
     ap.add_argument("output", type=Path)
     ap.add_argument("--mode", choices=["utf16be", "base64"], default="utf16be")
+    ap.add_argument("--kb-input", type=Path, help="optional compact JSONL knowledge base to embed as KB_PACKED")
     args = ap.parse_args()
     data = args.input.read_bytes()
+    kb_data = args.kb_input.read_bytes() if args.kb_input else None
     if args.mode == "utf16be":
-        out = make_utf16_payload(data)
+        out = make_utf16_payload(data, kb_data)
     else:
         out = make_base64_payload(data)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(out)
-    ratio = len(out) / len(data)
-    print(f"wrote {args.output}: input={len(data)} bytes output={len(out)} bytes ratio={ratio:.3f}")
+    total_input = len(data) + (len(kb_data) if kb_data is not None else 0)
+    ratio = len(out) / total_input
+    print(f"wrote {args.output}: input={total_input} bytes output={len(out)} bytes ratio={ratio:.3f}")
 
 
 if __name__ == "__main__":

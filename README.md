@@ -4,14 +4,14 @@
 
 A proof-of-concept that embeds a small Chinese chat model directly into a PDF file and runs it with the PDF viewer's JavaScript engine.
 
-The current demo uses a **27.26M-parameter** decoder-only transformer, quantized to a custom Q8 format. The model, tokenizer, inference runtime, and chat UI are all contained in one PDF. Large artifacts are distributed as GitHub Release assets rather than tracked in Git history:
+The current v0.2.0 release uses a **27.26M-parameter** decoder-only transformer, quantized to a custom Q8 format. The model, tokenizer, inference runtime, and chat UI are all contained in one PDF. Large artifacts are distributed as GitHub Release assets rather than tracked in Git history. The newer experimental knowledge-base build in this source tree is described below:
 
 ```text
 llmpdf.pdf              27.86 MiB
 tinygpt27_final.tgq     27.77 MiB
 ```
 
-![PDFium smoke test](docs/images/llmpdf_pdfium_smoke.png)
+![PDFium smoke test](docs/images/llmpdf_kb_pdfium_smoke.png)
 
 ## What this is
 
@@ -19,6 +19,7 @@ tinygpt27_final.tgq     27.77 MiB
 - a compact TGQ8 model format with an embedded byte-level BPE tokenizer;
 - a UTF-16BE JavaScript payload embedding technique for PDF `/JS` streams;
 - a PDF AcroForm chat UI with live decode-speed readout that works around several PDFium focus/event limitations;
+- an experimental embedded Chinese Wikipedia knowledge base with deterministic local retrieval;
 - training and evaluation scripts for reproducing the model.
 
 This is **not** a general-purpose ChatGPT replacement. It is a narrow-domain toy model and an engineering demonstration of how far PDF JavaScript can be pushed.
@@ -85,7 +86,7 @@ make build-pdf
 Equivalent manual commands:
 
 ```bash
-python3 pdf/make_payload_js.py dist/tinygpt27_final.tgq dist/tgq_payload_utf16_27m.js --mode utf16be
+python3 pdf/make_payload_js.py dist/tinygpt27_final.tgq dist/tgq_payload_utf16_27m.js --mode utf16be --kb-input kb/kb_zhwiki_vital.jsonl
 python3 pdf/build_pdf_bundle.py dist/tgq_payload_utf16_27m.js dist/tinygpt27_pdf_stream.bin
 python3 pdf/make_chat_pdf.py dist/tinygpt27_pdf_stream.bin dist/llmpdf_rebuilt.pdf
 ```
@@ -93,6 +94,29 @@ python3 pdf/make_chat_pdf.py dist/tinygpt27_pdf_stream.bin dist/llmpdf_rebuilt.p
 ## Deploy the demo page
 
 The repository root includes a static `index.html` and `vercel.json`. To deploy the same style of landing page as linux.doompdf.dev, import this repository into Vercel as a static/Other project. During deployment, `scripts/build_vercel.sh` downloads the release PDF and writes the static output to `public/`. The landing page is served at `/`, and the PDF is available at `/llmpdf.pdf` through a rewrite to `dist/llmpdf.pdf`.
+
+## Embedded knowledge-base demo
+
+The current source tree can build an experimental retrieval-augmented PDF. It embeds 3,943 compact knowledge cards derived from the Chinese Wikipedia vital-article lists: the global Level-3 list plus the Chinese-domain people, history, geography, and culture lists. The cards are stored in `kb/kb_zhwiki_vital.jsonl` and embedded in the same compressed PDF JavaScript payload as the model.
+
+Retrieval is deterministic and local:
+
+- entity/alias matching and query-aware fact extraction run in PDF JavaScript;
+- a knowledge-base hit is answered directly from the embedded card instead of asking the 27M model to memorize the fact;
+- a miss falls back to the normal 27M chat model;
+- no network access is used at runtime.
+
+This deliberately favors factual reliability over fluent synthesis. In Node.js evaluation, the current retriever passes 23/23 representative world-knowledge prompts and correctly declines all 14 non-knowledge, how-to, arithmetic, code, translation, and multi-step reasoning prompts (`eval/eval_kb.js`). The knowledge-enabled PDF is about 29.10 MiB, only about 1.2 MiB larger than the model-only PDF because the `/JS` stream is Flate-compressed.
+
+The knowledge text is reproduced directly rather than merely learned by the model. Chinese Wikipedia text is CC BY-SA, so the generated PDF includes a visible attribution line and redistribution must preserve the applicable attribution/share-alike obligations. See `NOTICE.md`.
+
+To rebuild the knowledge cards from the MediaWiki API, install `requirements-training.txt` and run:
+
+```bash
+python3 kb/build_vital_wiki_kb.py kb/kb_zhwiki_vital.jsonl --refresh
+```
+
+The script caches large API extracts in `kb/vital_extract_cache.json`; that cache is intentionally not tracked in Git.
 
 ## Verified compatibility
 
@@ -133,11 +157,12 @@ Known limitations:
 ## Repository layout
 
 ```text
-runtime/       handwritten pure-JS TGQ8 runtime and PDF glue
+runtime/       handwritten pure-JS TGQ8 runtime, KB retriever, and PDF glue
 pdf/           payload encoder, JS-stream bundler, PDF form builder
 export/        PyTorch checkpoint to TGQ8 exporter
 training/      model, tokenizer, data preparation, training, evaluation scripts
-eval/          Node.js smoke tests, benchmark, batch evaluation
+eval/          Node.js smoke tests, benchmark, batch evaluation, KB retrieval evaluation
+kb/            compact Chinese Wikipedia knowledge cards and builders
 tokenizer/     byte-level BPE tokenizer used by the released model
 docs/          PDFium notes, TGQ8 format, training notes
 dist/          release-staging copy of the demo PDF and TGQ model
@@ -164,7 +189,7 @@ parameters 27.26M
 - **Source code:** MIT license; see [LICENSE](LICENSE).
 - **Model weights and generated PDF:** research/demo artifacts with significant upstream data restrictions. Do **not** treat them as permissively licensed or commercially usable without a legal review. See [NOTICE.md](NOTICE.md) and [MODEL_CARD.md](MODEL_CARD.md).
 
-In particular, parts of the training mixture derive from datasets that are non-commercial, research-only, GPL-licensed, unclearly licensed, or CC BY-SA. The conservative interpretation is that the released model and PDF are for **non-commercial research and demonstration only**.
+In particular, parts of the training mixture derive from datasets that are non-commercial, research-only, GPL-licensed, unclearly licensed, or CC BY-SA. Experimental knowledge-enabled PDFs additionally reproduce Chinese Wikipedia text directly under CC BY-SA. The conservative interpretation is that the released model and PDF are for **non-commercial research and demonstration only**.
 
 ## SHA256
 
